@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>工资计时器</title>
+<link rel="icon" href="data:image/png;base64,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">
+<style>*{box-sizing:border-box}
+:root{font:14px "Segoe UI","Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;color:#163f37;--ink:#143e35;--green:#126452;--gold:#ffdb82;--muted:#677f77;--line:#dce7e1}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 27% 17%,#fafaf3,transparent 52%),linear-gradient(140deg,#edf3ee,#c9dfd5);user-select:none}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+button:disabled{opacity:.5;cursor:default}
+button:hover{filter:brightness(1.05)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible{outline:2px solid #4bb18b;outline-offset:2px}
+[hidden],.win{display:none!important}
+svg{display:block;pointer-events:none}
+i{display:inline-flex;align-items:center}
+#app{position:relative;width:min(420px,100vw);background:#fffefa;border-radius:19px;overflow:hidden;box-shadow:0 22px 55px -13px #1b4e4140,0 4px 12px #133d3010}
+.hero{position:relative;isolation:isolate;background:linear-gradient(108deg,#08362f 0%,#0c473c 52%,#116653 100%);color:#fffff6;height:246px;padding:9px 22px 18px;overflow:hidden}
+.glow{position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse 49% 90% at 83% 55%,#298e6344,transparent),radial-gradient(ellipse 78% 34% at 41% 98%,#297f6140,transparent)}
+.curves{position:absolute;inset:0;z-index:-1;opacity:.11}
+header{display:flex;align-items:center;height:32px;gap:3px;margin-right:-7px}
+.handle{display:flex;gap:8px;align-items:center;align-self:stretch;font-weight:650;font-size:15px;flex:1}
+.handle i{color:var(--gold)}
+.icon{width:29px;height:29px;color:#c2e3d9;border-radius:8px}
+.icon:hover{color:white;background:#ffffff1a}
+#pin.active{color:var(--gold);background:#ffffff18}
+#close:hover{background:#bb543f}
+.seg{background:#e8f0ec;display:flex;padding:3px;border-radius:11px;height:36px}
+.seg button{flex:1;border-radius:8px;line-height:1;font-size:14px;transition:background .15s}
+.seg button:hover:not(.on){background:#ffffff19}
+.seg .on{background:#fbfcee;color:#083c32;font-weight:650;box-shadow:0 2px 5px #06241a19}
+#tabs{background:#ffffff29;width:222px;margin-top:16px}
+#art{position:absolute;right:10px;top:54px;width:145px;pointer-events:none;z-index:-1}
+#art svg{width:100%}
+#amount{display:flex;align-items:baseline;line-height:1.1;white-space:nowrap;letter-spacing:-1.3px;font-family:"Segoe UI",Arial,sans-serif;font-size:45px;height:55px;margin-top:13px;max-width:100%;font-variant-numeric:tabular-nums}
+#amount b{font-weight:600}
+#amount .yen{font-size:.65em;margin-right:8px;font-weight:600;color:var(--gold)}
+#tail{font-size:.67em;color:var(--gold);letter-spacing:-.3px;margin-left:1px}
+.rate{height:20px;color:#a6eacb;display:flex;align-items:center;gap:5px;font-size:13px;font-weight:550;letter-spacing:.1px}
+.rate svg{width:16px}
+.between{display:flex;align-items:center;justify-content:space-between}
+.progress{position:absolute;bottom:18px;left:22px;right:22px;color:#daf2e9;font-size:13px}
+#percent,#clock{font-variant-numeric:tabular-nums;font-weight:600}
+#percent{margin-left:10px}
+.track{margin-top:10px;overflow:hidden;background:#cff5e63b;border-radius:99px;height:5px}
+#fill{background:linear-gradient(90deg,#ffe599,#ffcf67);border-radius:99px;height:100%}
+.metrics{display:flex;height:84px;align-items:center;padding:0 8px}
+.metrics button{position:relative;display:flex;flex:1;flex-direction:column;gap:6px;font-size:13px;color:#5c746d}
+.metrics button+button:before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:#dfe9df}
+.metrics b{font-size:20px;font-weight:600;color:#173f37;font-family:"Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+.metrics button:hover b{color:#0e876a}
+#schedule,#toCalendar{width:100%;gap:7px;font-size:12.5px;border-top:1px solid #e6ece6;height:44px;color:#466b5e;padding:0 20px}
+#schedule:hover,#toCalendar:hover{background:#ebf5ee}
+#editLabel,#restSummary{margin-left:auto;color:#126553;font-weight:550}
+#schedule i:last-child,#toCalendar i:last-child{margin-left:-5px}
+#status{font-size:11px;background:#e9f4ea;color:#267454;border-radius:6px;padding:3px 6px;line-height:1.25}
+#status.pause{color:#8b6529;background:#fff1d8}
+#prefs{display:flex;flex-direction:column;height:min(705px,100vh);background:#fffefa}
+#prefs header{margin:0;padding:10px 19px 10px 13px;min-height:52px;background:#0c493d;color:#fff;gap:7px}
+#cancel{font-size:13px;color:#cde9dd}
+#pages{margin:15px 21px 0;flex:none}
+#pages .on{background:white}
+.scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#b8cfc6 transparent;flex:1;min-height:0;padding:0 21px 15px}
+.field{margin-top:14px}
+label{font-weight:600;font-size:13px}
+input{border:1px solid #d6e4dc;border-radius:9px;min-width:0;outline:none;background:#fff}
+input:focus{border-color:#318365}
+input:focus-visible{outline:0;box-shadow:0 0 0 2px #479b7524}
+.currency{display:flex;align-items:center;gap:7px;padding:0 14px;background:#f4f9f5;border:1px solid #c9dfd2;height:49px;border-radius:10px;margin-top:7px;color:var(--green)}
+.currency:focus-within{border-color:#268361}
+.currency input{flex:1;font-size:24px;font-weight:600;background:none;border:0;box-shadow:none;color:var(--ink)}
+.currency span,#attend{color:var(--muted);font-size:12px;font-weight:400}
+.currency strong{font-size:20px}
+.options{display:flex;gap:7px;margin-top:8px}
+.options button{flex:1;background:white;border:1px solid var(--line);height:36px;border-radius:9px;font-size:13px}
+.options button.on,.options button:hover{background:#e4f3e9;color:var(--green);border-color:#3f9675;font-weight:600}
+p{color:var(--muted);line-height:1.6;margin:8px 0 0;font-size:12px}
+#allday,#resetCal{font-size:12px;color:var(--green)}
+.times{display:flex;align-items:center;gap:13px;margin-top:8px}
+.times span{color:#789186;font-size:12px}
+.times input{flex:1;text-align:center;height:35px;font-weight:550;font-variant-numeric:tabular-nums}
+#breakRow,#norm{margin:13px 0 0}
+#breakOn{appearance:none;width:35px;height:20px;border-radius:30px;background:#cad7d0;border:none;cursor:pointer;margin:0;padding:3px}
+#breakOn:after{content:"";display:block;background:white;border-radius:50%;height:14px;width:14px;box-shadow:0 1px 3px #1a302633}
+#breakOn:checked{background:#148063}
+#breakOn:checked:after{transform:translateX(15px)}
+#start{padding:5px 10px;height:35px;width:162px}
+#toCalendar{background:#f0f6f0;border:0;margin-top:13px;padding:0 11px;height:38px;border-radius:8px}
+footer{padding:12px 21px 16px;border-top:1px solid #e0e9e2;background:#f7faf5}
+#save{width:100%;background:linear-gradient(110deg,#0c503e,#17795e);color:white;height:42px;border-radius:10px;font-size:15px;font-weight:600}
+#estimate{font-size:12px;min-height:21px;margin-bottom:8px;color:#416359;flex-wrap:wrap;gap:2px}
+#estimate b{font-size:16px;color:var(--green)}
+#estimate.error{color:#ad422e}
+#calhead{margin:12px 0 10px;font-weight:600;font-size:16px}
+#calhead button{height:30px;min-width:30px;border-radius:7px}
+#calhead button:hover{background:#eef5f0}
+#restRow{margin:15px 0 10px}
+#attend{margin-left:5px}
+.counter{display:flex;align-items:center;gap:5px}
+.counter button{background:#e6f0e9;color:var(--green);width:31px;height:31px;border-radius:9px}
+.counter input{width:45px;height:31px;text-align:center;font-weight:600}
+.week,#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}
+.week{color:var(--muted);font-size:12px;margin:10px 0}
+#grid button{position:relative;height:35px;border-radius:8px;background:#f2f5f0;font-size:14px}
+#grid .off{background:#167359;color:white}
+#grid button:hover{box-shadow:0 0 0 2px #87b4a1 inset}
+#grid .today:after{content:"";position:absolute;bottom:3px;width:5px;height:3px;border-radius:2px;background:#ebae38}
+.legend{display:flex;align-items:center;color:#59786b;font-size:12px;margin-top:14px;gap:6px}
+.legend span{background:#edf2eb;width:12px;height:12px;border-radius:3px}
+.legend span+span{background:#167359;margin-left:10px}
+#resetCal{margin-left:auto}
+#repeatRow{display:flex;align-items:center;gap:5px;font-weight:500;margin-top:10px;cursor:pointer}
+#repeat{margin:0;accent-color:#167359;width:16px;height:16px}
+#toast{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:87%;text-align:center;font-size:13px;border-radius:10px;padding:11px 18px;box-shadow:0 4px 17px #09281f26;background:#102e27f7;color:white;z-index:5}
+.compact #art,.compact #tabs,.compact .metrics,.compact #schedule,.compact .rate,.compact .progress .between{display:none}
+.compact .hero{height:110px}
+.compact #amount{margin-top:4px;font-size:36px}
+.compact .progress{bottom:8px}
+.compact .track{height:3px}
+.native .win{display:inline-flex!important}
+.native,.native body{background:#0c493d;width:100%;height:100%;overflow:hidden;min-height:0}
+.native #app{width:100%;box-shadow:none;border-radius:0}
+.native #prefs{height:100vh}
+.native .handle{cursor:move}
+.native body{display:block}
+@media(max-width:385px){.hero{padding-left:16px;padding-right:16px}.progress{left:16px;right:16px}#tabs{width:60%}#art{width:33%;right:5px;top:62px}.handle{font-size:14px;gap:5px}header{gap:0}.icon{width:26px}#schedule{padding:0 12px;font-size:12px;gap:4px}.metrics b{font-size:17px}.options button{font-size:12px}.scroll{padding:0 15px 15px}}
+</style>
+</head>
+<body>
+<main id="app">
+<section id="dashboard">
+ <div class="hero">
+  <div class="glow"></div>
+  <svg class="curves" width="100%" height="100%" viewBox="0 0 420 245" preserveAspectRatio="none" aria-hidden="true"><path d="M98 259 C224 74 342 204 440 102" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M107 259 C229 82 344 207 440 110" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M116 259 C234 90 346 210 440 118" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M125 259 C239 98 348 213 440 126" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M134 259 C244 106 350 216 440 134" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M143 259 C249 114 352 219 440 142" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M152 259 C254 122 354 222 440 150" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M161 259 C259 130 356 225 440 158" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M170 259 C264 138 358 228 440 166" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M179 259 C269 146 360 231 440 174" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M188 259 C274 154 362 234 440 182" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M197 259 C279 162 364 237 440 190" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M206 259 C284 170 366 240 440 198" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M215 259 C289 178 368 243 440 206" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M224 259 C294 186 370 246 440 214" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M233 259 C299 194 372 249 440 222" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M242 259 C304 202 374 252 440 230" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M251 259 C309 210 376 255 440 238" stroke="#97d49f" stroke-width=".8" fill="none"/><path d="M260 259 C314 218 378 258 440 246" stroke="#97d49f" stroke-width=".8" fill="none"/></svg>
+  <header><div class="handle"><i data-icon="chart"></i>工资计时器</div>
+   <button id="eye" class="icon" title="隐藏金额" data-icon="eye"></button>
+   <button id="settings" class="icon" title="工资设置" data-icon="sliders"></button>
+   <button id="pin" class="icon win" title="窗口置顶" data-icon="pin"></button>
+   <button id="mini" class="icon" title="迷你模式" data-icon="mini"></button>
+   <button id="minimize" class="icon win" title="最小化" data-icon="minus"></button>
+   <button id="close" class="icon win" title="退出" data-icon="close"></button>
+  </header>
+  <div class="seg" id="tabs"><button class="on">今日</button><button>本月</button><button>累计</button></div>
+  <div id="art"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 154 140" fill="none" aria-hidden="true">
+<defs>
+ <linearGradient id="edge">
+ <stop stop-color="#b46612"/><stop offset=".07" stop-color="#f3a839"/><stop offset=".18" stop-color="#ffce60"/><stop offset=".32" stop-color="#ffed9e"/><stop offset=".46" stop-color="#ffc862"/><stop offset=".68" stop-color="#e38620"/><stop offset=".84" stop-color="#cb6d11"/><stop offset="1" stop-color="#ffc654"/>
+ </linearGradient>
+ <linearGradient id="top" x2=".85" y2="1"><stop stop-color="#ffe083"/><stop offset=".54" stop-color="#ffbf48"/><stop offset="1" stop-color="#ea921e"/></linearGradient>
+ <linearGradient id="rim" x1=".18" y1="0" x2=".8" y2="1"><stop stop-color="#ffffbc"/><stop offset=".34" stop-color="#ffe78d"/><stop offset=".77" stop-color="#ffbb42"/><stop offset="1" stop-color="#db7616"/></linearGradient>
+ <linearGradient id="gold" x1=".25" y1="0" x2=".82" y2="1"><stop stop-color="#ffe893"/><stop offset=".53" stop-color="#ffc654"/><stop offset="1" stop-color="#ef9521"/></linearGradient>
+ <linearGradient id="leaf" x2=".9" y2=".94"><stop stop-color="#c2e79c"/><stop offset=".42" stop-color="#6ec289"/><stop offset="1" stop-color="#238064"/></linearGradient>
+ <linearGradient id="mark" x2=".2" y2="1"><stop stop-color="#a65712"/><stop offset="1" stop-color="#da7915"/></linearGradient>
+ <pattern id="ribs" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M1 0v3" stroke="#7e4007" stroke-opacity=".32" stroke-width=".8"/></pattern>
+ <g id="disc">
+ <path id="band" d="M0 0v6C0 18 57 18 57 6V0Z" fill="url(#edge)" stroke="#9c4f0d" stroke-width=".55"/>
+ <path d="M0 .1v6C0 18 57 18 57 6V0Z" fill="url(#ribs)"/>
+ <ellipse cx="28.5" rx="28.5" ry="8.4" fill="url(#top)" stroke="#ffec9f" stroke-width="1.3"/>
+ <path d="M3 3Q9 8.5 29 8.5" stroke="#fff7b5" stroke-width="1.5" stroke-linecap="round"/>
+ </g>
+ <path id="sprout" d="M0 0Q32 3 38 42Q6 36 0 0" fill="url(#leaf)"/>
+ <g id="petal"><use href="#sprout"/><path d="M1 1Q22 16 38 42Q6 36 1 1" fill="#237858" opacity=".37"/><path d="M6 6Q22 18 36 39" stroke="#d6ed97" opacity=".72" stroke-width="1"/></g>
+ <path id="star" d="M0-9Q.6-.7 6 0Q.6 1 0 9Q-.6 1-6 0Q-.6-.7 0-9" fill="#fff5ab"/>
+</defs>
+<ellipse cx="84" cy="125" rx="62" ry="7" fill="#022f28" opacity=".32"/>
+<use href="#petal" transform="translate(10,71) rotate(-4)"/>
+<use href="#petal" transform="translate(26,65) rotate(17) scale(.85)"/>
+<use href="#petal" transform="translate(140,50) scale(-1.04,1.06)"/>
+<use href="#petal" transform="translate(151,85) scale(-.91,.82) rotate(-9)"/>
+<use href="#disc" x="72" y="109"/><use href="#disc" x="72" y="103"/><use href="#disc" x="72" y="97"/><use href="#disc" x="72" y="91"/><use href="#disc" x="72" y="85"/><use href="#disc" x="72" y="79"/><use href="#disc" x="72" y="73"/>
+<g transform="translate(80,51) rotate(-17)">
+<ellipse cx="4" cy="2" rx="34.5" ry="37.4" fill="url(#edge)" stroke="#f0a12d"/>
+<ellipse rx="34" ry="37.2" fill="url(#rim)" stroke="#ffe68f" stroke-width="1.1"/>
+<ellipse rx="29.7" ry="32.6" fill="url(#gold)" stroke="#fff1a3" stroke-width="1.4"/>
+<path d="M-29 8C-34-14-20-32 0-32C15-32 25-21 28-10" stroke="#d78c29" stroke-width="1.6"/>
+<path d="M-27-12Q-21-28-6-29" stroke="#fff4b5" stroke-width="1.35" stroke-linecap="round"/>
+<path d="M-12-13L0 2L12-13M0 2V18M-10 3H10M-10 10H10" stroke="#ffec92" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.6"/>
+<path d="M-12-15L0 0L12-15M0 0V16M-10 1H10M-10 8H10" stroke="url(#mark)" stroke-linejoin="round" stroke-linecap="round" stroke-width="4.6"/>
+</g>
+<use href="#disc" x="27" y="114"/><use href="#disc" x="27" y="108"/><use href="#disc" x="27" y="102"/>
+<use href="#star" transform="translate(24 30)"/><use href="#star" transform="translate(135 34) scale(1.12)"/><use href="#star" transform="translate(114 12) scale(.47)"/><use href="#star" transform="translate(37 100) scale(.56)"/>
+<g fill="#ffed90"><circle cx="9" cy="52" r="1.6"/><circle cx="39" cy="13" r="1.45"/><circle cx="126" cy="56" r="1.2"/><circle cx="17" cy="108" r="1.2"/></g>
+</svg>
+</div>
+  <button id="amount" title="设置工资"><span class="yen">¥</span><b id="value"></b><b id="tail"></b></button>
+  <div class="rate"><i data-icon="chart"></i><span id="rate"></span></div>
+  <div class="progress"><div class="between"><div><span id="caption"></span><strong id="percent"></strong></div><time id="clock"></time></div>
+   <div class="track"><div id="fill"></div></div>
+  </div>
+ </div>
+ <div class="metrics">
+  <button id="daily" title="查看本月排班"><span>本月日薪</span><b></b></button>
+  <button id="hourly" title="设置工作时间"><span>每小时</span><b></b></button>
+  <button id="monthly" title="设置工资"><span>预计月薪</span><b></b></button>
+ </div>
+ <button id="schedule"><i data-icon="calendar"></i><span id="monthLabel"></span><span id="status"></span><span id="editLabel">调整排班</span><i data-icon="right"></i></button>
+</section>
+<section id="prefs" hidden>
+ <header><button id="back" class="icon" title="放弃修改并返回" data-icon="left"></button><div class="handle">计薪设置</div>
+ <button id="cancel">取消</button></header>
+ <div class="seg" id="pages"><button>工资与工时</button><button>休息日历</button></div>
+ <div class="scroll">
+ <div id="paypage">
+  <div class="field">
+   <label for="salary" id="salaryLabel">每月工资</label>
+   <div class="currency"><strong>¥</strong><input type="text" autocomplete="off" inputmode="decimal" id="salary" maxlength="12"><span id="unit">元 / 月</span></div>
+  </div>
+  <div class="field">
+   <label>计薪方式</label>
+   <div id="modes" class="options"><button>固定月薪</button><button>按出勤折算</button><button>按日薪</button></div>
+   <div class="between" id="norm" hidden><label for="baseOff">标准月休天数</label><div class="counter"><button data-delta="-1" data-icon="minus" title="减少标准月休"></button><input id="baseOff" inputmode="numeric" maxlength="2"><button data-delta="1" data-icon="plus" title="增加标准月休"></button></div></div>
+   <p id="formula"></p>
+  </div>
+  <div class="field">
+    <div class="between"><label>工作时间</label><button id="allday">全天 24 小时</button></div>
+    <div class="times"><input id="from" aria-label="上班时间" maxlength="5" placeholder="09:00"><span>至</span><input id="to" aria-label="下班时间" maxlength="5" placeholder="18:00"></div>
+    <div class="between" id="breakRow"><label for="breakOn">扣除午休</label><input type="checkbox" id="breakOn" role="switch"></div>
+    <div id="breakTimes" class="times"><input id="b1" aria-label="午休开始" maxlength="5"><span>至</span><input id="b2" aria-label="午休结束" maxlength="5"></div>
+  </div>
+  <div class="between field" id="startRow"><label for="start">累计起算日</label><input type="date" min="1900-01-01" id="start"></div>
+  <button id="toCalendar"><i data-icon="calendar"></i><span>设置休息日</span><span id="restSummary"></span><i data-icon="right"></i></button>
+  <p class="help">工资、工时从本月起生效，首次设置也用于估算过往月份。累计按起算日之后的实际排班计算，含起算日。</p>
+ </div>
+ <div id="calpage" hidden>
+  <div id="calhead" class="between">
+    <button id="prev" data-icon="left" title="上个月"></button><button id="period" title="返回本月"></button><button id="next" data-icon="right" title="下个月"></button>
+  </div>
+  <div id="patterns" class="options"><button>双休</button><button>周日休</button><button>无休</button><button>自定天数</button></div>
+  <div id="restRow" class="between"><label for="offCount">本月休息 <span id="attend"></span></label>
+   <div class="counter"><button data-delta="-1" data-icon="minus" title="减少一天休息"></button><input inputmode="numeric" id="offCount" maxlength="2"><button data-delta="1" data-icon="plus" title="增加一天休息"></button></div>
+  </div>
+  <div class="week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+  <div id="grid"></div>
+  <div class="legend"><span></span>工作日<span></span>休息日<button id="resetCal">恢复默认排班</button></div>
+  <p id="hint"></p>
+  <label id="repeatRow"><input type="checkbox" id="repeat">从该月起沿用此规则</label>
+ </div>
+ </div>
+ <footer>
+  <div id="estimate" class="between"></div>
+  <button id="save">保存设置</button>
+ </footer>
+</section>
+<div id="toast" role="status" hidden></div>
+</main>
+<script>"use strict";
+const Pay = (() => {
+  const pad = n => String(n).padStart(2,'0');
+  const ymd = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  const monthOf = d => ymd(d).slice(0,7);
+  const date = (m,day=1) => new Date(+m.slice(0,4),+m.slice(5,7)-1,day,12);
+  const shift = (m,n) => monthOf(new Date(+m.slice(0,4),+m.slice(5,7)-1+n,1,12));
+  const days = m => date(shift(m,1),0).getDate();
+  const min = t => +t.slice(0,2)*60 + +t.slice(3,5);
+  function initial(now) {
+    return {version:1, start:monthOf(now)+'-01',hidden:false,pin:false,schedules:{},
+      rules:{'1900-01':{mode:'fixed',salary:8000,daily:300,baseOff:8,week:'double',quota:8,
+        from:'09:00',to:'18:00',breakOn:true,b1:'12:00',b2:'13:00'}},overrides:{}};
+  }
+  function rule(db,m) {
+    let key = '1900-01';
+    for(const k of Object.keys(db.rules)) if(k<=m && k>key) key=k;
+    return db.rules[key];
+  }
+  function schedule(db,m) {
+    let key='';
+    for(const k of Object.keys(db.schedules||{}))if(k<=m && k>key)key=k;
+    return key ? db.schedules[key] : rule(db,m);
+  }
+  function restDates(m,kind,quota) {
+    const n=days(m), all=Array.from({length:n},(_,i)=>i+1);
+    const week=d=>date(m,d).getDay();
+    if(kind==='quota') {
+      const sorted=[0,6,3,5,1,4,2].flatMap(w=>all.filter(d=>week(d)===w));
+      return sorted.slice(0,quota).sort((a,b)=>a-b);
+    }
+    return all.filter(d=>kind==='double'?(week(d)===0||week(d)===6):kind==='single'&&week(d)===0);
+  }
+  function plan(db,m) {
+    const r=rule(db,m),n=days(m);
+    const sr=schedule(db,m);
+    const off=db.overrides[m] || restDates(m,sr.week,sr.quota);
+    const work=n-off.length;
+    const hours=(min(r.to)-min(r.from)-(r.breakOn?min(r.b2)-min(r.b1):0))/60;
+    const daily=r.mode==='day'?r.daily:r.mode==='attendance'?r.salary/(n-r.baseOff):work?r.salary/work:0;
+    const total=work?daily*work:0;
+    return {m,r,n,off,work,hours,daily,total,hourly:daily/hours,second:daily/hours/3600};
+  }
+  function today(p,now) {
+    const {r,hours,off}=p, d=now.getDate(), rest=off.includes(d);
+    const t=now.getHours()*60+now.getMinutes()+(now.getSeconds()+now.getMilliseconds()/1000)/60;
+    const a=min(r.from),b=min(r.to),s=min(r.b1),e=min(r.b2);
+    const status=rest?'休息日':t<a?'未上班':t>=b?'已下班':r.breakOn&&t>=s&&t<e?'午休中':'计薪中';
+    const worked=(x,y)=>Math.min(Math.max(0,t-x),y-x);
+    const done=rest?0:worked(a,b)-(r.breakOn?worked(s,e):0);
+    return {status,rest,progress:Math.min(1,Math.max(0,done/(hours*60)))};
+  }
+  function workDays(p,first,end) {
+    return Math.max(0,end-first-p.off.filter(d=>d>=first&&d<end).length);
+  }
+  // Compute the historical portion once per calendar day, then update today's fraction.
+  function base(db,now) {
+    const m=monthOf(now),p=plan(db,m),start=db.start.slice(0,7),d=now.getDate();
+    let total=0,count=0;
+    for(let k=start;k<=m;k=shift(k,1)) {
+      const q=k===m?p:plan(db,k);
+      const n=workDays(q,k===start?+db.start.slice(8):1,k===m?d:q.n+1);
+      total+=n*q.daily; count+=n;
+    }
+    return {p,total,count,active:db.start<=ymd(now),before:workDays(p,1,d)};
+  }
+  function read(b,now) {
+    const {p}=b, st=today(p,now),money=p.daily*st.progress;
+    const f=b.before+st.progress;
+    return {...st,money,month:f*p.daily,monthProgress:p.work?f/p.work:0,
+      cumulative:b.total+(b.active?money:0),count:b.count+(b.active?st.progress:0)};
+  }
+  return {pad,ymd,monthOf,date,shift,days,min,initial,rule,schedule,restDates,plan,today,base,read};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=Pay;
+</script>
+<script>"use strict";
+const $=id=>document.getElementById(id);
+const paths={
+ chart:'M2 18l7-7 4 4 9-10M15 5h7v7',
+ eye:'M2 12Q12-3 22 12Q12 27 2 12ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ blind:'M3 3l18 18M6 6Q3 9 2 12Q8 21 16 18M10 5Q17 3 22 12l-3 4M9 9a4 4 0 0 0 6 6',
+ sliders:'M3 7h4m6 0h8M3 17h9m6 0h3M13 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ pin:'M13 3l8 8-3 1-4 4-1 5L3 11l5-1 4-4 1-3ZM8 16l-6 6',
+ mini:'M3 3l6 6M4 9h5V4m12 17-6-6m5 0h-5v5',
+ expand:'M9 9 3 3m6 0H3v6m12 6 6 6m-6 0h6v-6',
+ plus:'M4 12h16M12 4v16', minus:'M5 12h14',close:'M5 5l14 14M19 5 5 19',
+ calendar:'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M3 10h18M8 3v4m8-4v4M8 15h2m4 0h2',
+ right:'M9 5l7 7-7 7',left:'M15 5l-7 7 7 7'
+};
+function icon(el,name,title) {
+ const s=name==='chart'?21:17;
+ el.innerHTML='<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[name]+'"/></svg>';
+ if(title)el.title=title;
+ if(el.title)el.setAttribute('aria-label',el.title);
+}
+document.querySelectorAll('[data-icon]').forEach(el=>icon(el,el.dataset.icon));
+const bridge=window.chrome&&window.chrome.webview;
+const post=s=>{if(bridge)bridge.postMessage(s)};
+const modes=['fixed','attendance','day'],patterns=['double','single','none','quota'];
+const storageKey='salary-timer-1';
+const fmt=(v,n=2)=>v.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n});
+const money=v=>'¥'+fmt(v,Math.abs(v-Math.round(v))<1e-7?0:2);
+const label=m=>+m.slice(0,4)+'年'+Number(m.slice(5))+'月';
+const month=()=>Pay.monthOf(new Date());
+const on=(id,n)=>Array.from($(id).children).forEach((btn,i)=>{btn.classList.toggle('on',i===n);btn.setAttribute('aria-pressed',String(i===n))});
+const group=(id,fn)=>Array.from($(id).children).forEach((btn,i)=>btn.onclick=()=>fn(i));
+let db,tab=0,compact=false,cache,stamp,draft,editorMonth,cm,page,calKind,quota,manual,calChanged,savePending,toastTimer;
+function toast(msg,duration=2000) {
+ clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').hidden=false;
+ toastTimer=setTimeout(()=>$('toast').hidden=true,duration);
+}
+function store(next,after){
+ if(savePending)return;
+ if(bridge){savePending={next,after};post('save:'+JSON.stringify(next));return}
+ try{localStorage.setItem(storageKey,JSON.stringify(next))}catch{toast('暂时无法写入本机，关闭页面后设置会丢失',4200)}
+ db=next;after();
+}
+function refresh(){
+ stamp='';on('tabs',tab);
+ icon($('eye'),db.hidden?'blind':'eye',db.hidden?'显示金额':'隐藏金额');
+ $('pin').classList.toggle('active',db.pin);
+ $('pin').title=db.pin?'取消置顶':'窗口置顶';
+ $('pin').setAttribute('aria-label',$('pin').title);
+ post(db.pin?'pin':'unpin');
+ tick();
+}
+function tick(){
+ if(!db||!$('prefs').hidden)return;
+ const now=new Date(),key=Pay.ymd(now),redraw=stamp!==key;
+ if(redraw){cache=Pay.base(db,now);stamp=key}
+ const p=cache.p,a=Pay.read(cache,now);
+ if(redraw) {
+  ['daily','hourly','monthly'].forEach((id,i)=>{
+   const b=$(id).querySelector('b'),v=[p.daily,p.hourly,p.total][i];
+   b.textContent=db.hidden?'••••':(i===2?money(v):'¥'+fmt(v));
+   b.style.fontSize=b.textContent.length>=14?'11px':b.textContent.length>=12?'13px':b.textContent.length>=10?'16px':'';
+  });
+  $('monthly').querySelector('span').textContent=p.r.mode==='fixed'&&p.work?'月薪':'预计月薪';
+  $('monthLabel').textContent=(now.getMonth()+1)+'月 · 休 '+p.off.length+' 天 · 出勤 '+p.work+' 天';
+  $('editLabel').textContent=db.configured?'调整排班':'设置工资';
+  $('dashboard').querySelector('.handle').lastChild.textContent=compact?['今日收入','本月收入','累计收入'][tab]:'工资计时器';
+ }
+ const val=[a.money,a.month,a.cumulative][tab],full=fmt(val,4),text=db.hidden?'••••':full.slice(0,-2);
+ $('value').textContent=text;
+ $('tail').textContent=db.hidden?'':full.slice(-2);
+ const avail=compact?Math.min(372,innerWidth-40):Math.min(254,innerWidth*.6);
+ const size=Math.min(compact?36:45,avail/(1.38+text.length*.559));
+ $('amount').style.fontSize=size+'px';
+ $('amount').style.paddingTop=Math.max(0,((compact?36:45)-size)*.6)+'px';
+ $('rate').textContent=tab===2?'自 '+db.start.replaceAll('-','.')+' 起':db.hidden?'每秒  •••• 元':
+ (a.status==='计薪中'?'每秒 +':'工作时每秒 ')+p.second.toFixed(6)+' 元';
+ $('status').textContent=a.status;
+ $('status').classList.toggle('pause',a.status!=='计薪中');
+ $('caption').textContent=['今日进度','本月进度','累计出勤'][tab];
+ let progress=tab===0?a.progress:a.monthProgress;
+ $('percent').textContent=tab===2?fmt(a.count)+' 天':(progress*100).toFixed(2)+'%';
+ $('clock').textContent=tab===2?'本月 '+(progress*100).toFixed(1)+'%':[now.getHours(),now.getMinutes(),now.getSeconds()].map(Pay.pad).join(':');
+ $('fill').style.width=(progress*100)+'%';
+}
+group('tabs',i=>{tab=i;refresh()});
+$('eye').onclick=()=>store({...db,hidden:!db.hidden},refresh);
+$('pin').onclick=()=>store({...db,pin:!db.pin},refresh);
+$('close').onclick=()=>post('close');
+$('minimize').onclick=()=>post('min');
+function resize(){
+ $('app').classList.toggle('compact',compact&&$('prefs').hidden);
+ icon($('mini'),compact?'expand':'mini',compact?'恢复窗口':'迷你模式');
+ post(!$('prefs').hidden?'settings':compact?'mini':'normal');
+}
+$('mini').onclick=()=>{compact=!compact;resize();refresh()};
+document.querySelectorAll('.handle').forEach(el=>el.onmousedown=e=>{if(e.button===0){e.preventDefault();post('drag')}});
+function openEditor(n){
+ page=0;
+ editorMonth=cm=month();draft=JSON.parse(JSON.stringify(db));draft.rules[editorMonth]={...Pay.rule(draft,editorMonth)};
+ const r=Pay.rule(draft,cm);
+ $('dashboard').hidden=true;$('prefs').hidden=false;$('toast').hidden=true;resize();
+ $('start').max=Pay.ymd(new Date());$('start').value=draft.start;
+ for(const id of ['from','to','b1','b2','baseOff'])$(id).value=r[id];
+ $('breakOn').checked=r.breakOn;
+ showMode();syncCal();setPage(n);
+ if(n===0){$('salary').focus();$('salary').select()}
+}
+function closeEditor(){
+ $('dashboard').hidden=false;$('prefs').hidden=true;resize();refresh();draft=null;
+}
+$('back').onclick=$('cancel').onclick=closeEditor;
+for(const id of ['settings','monthly','hourly','amount'])$(id).onclick=()=>openEditor(0);
+$('daily').onclick=()=>openEditor(1);
+$('schedule').onclick=()=>openEditor(db.configured?1:0);
+$('toCalendar').onclick=()=>setPage(1);
+function setPage(n) {
+ if(page===1&&n!==1&&!validOff())paintCal();
+ page=n;on('pages',n);$('paypage').hidden=n!==0;$('calpage').hidden=n!==1;
+ document.querySelector('.scroll').scrollTop=0;estimate();
+}
+group('pages',setPage);
+function showMode(){
+ const r=Pay.rule(draft,editorMonth),i=modes.indexOf(r.mode);
+ on('modes',i);$('salaryLabel').textContent=['每月工资','标准月薪','每日工资'][i];
+ $('unit').textContent=i===2?'元 / 天':'元 / 月';
+ $('salary').value=r[i===2?'daily':'salary']||'';
+ $('norm').hidden=i!==1;
+ $('formula').textContent=['日薪 = 月薪 ÷ 当月出勤天数。全月休息时收入按 0 计算。','日薪 = 标准月薪 ÷（当月天数 − 标准月休）。月收入按实际出勤天数计算。','预计月收入 = 日薪 × 当月实际出勤天数。'][i];
+}
+group('modes',i=>{readInput();Pay.rule(draft,editorMonth).mode=modes[i];showMode();estimate()});
+function parseTime(v){
+ let t=v.trim().replace('：',':');
+ if(/^\d{3,4}$/.test(t))t=t.slice(0,-2)+':'+t.slice(-2);
+ if(/^\d{1,2}$/.test(t))t+=':00';
+ return t.padStart(5,'0');
+}
+for(const id of ['from','to','b1','b2']){
+ $(id).onfocus=()=>$(id).select();
+ $(id).onblur=()=>{$(id).value=parseTime($(id).value);estimate()};
+}
+$('allday').onclick=()=>{$('from').value='00:00';$('to').value='24:00';$('breakOn').checked=false;estimate()};
+function readInput(){
+ const r=Pay.rule(draft,editorMonth),v=$('salary').value.trim().replace(/[,，\s]/g,'');
+ r[r.mode==='day'?'daily':'salary']=Number(v)||0;
+ r.breakOn=$('breakOn').checked;$('breakTimes').hidden=!r.breakOn;
+ if(!/^\d{1,7}(\.\d{0,2})?$/.test(v)||Number(v)<=0)return '请输入大于 0 的工资，最多 7 位整数和 2 位小数';
+ if(r.mode==='attendance'){
+  if(!/^\d{1,2}$/.test($('baseOff').value)||+$('baseOff').value>27)return '标准月休请输入 0 至 27 天';
+  r.baseOff=+$('baseOff').value;
+ }
+ for(const id of r.breakOn?['from','to','b1','b2']:['from','to']) {
+   const t=parseTime($(id).value);
+   if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(t)&&!(id==='to'&&t==='24:00'))return '时间请按 09:00 格式输入';
+   r[id]=t;
+ }
+ if(r.from>=r.to)return '下班须晚于上班，午夜结束可填 24:00';
+ if(r.breakOn&&!(r.from<=r.b1&&r.b1<r.b2&&r.b2<=r.to&&(r.b1!==r.from||r.b2!==r.to)))return '请把午休设在工作时段内，并保留计薪时间';
+ if(!$('start').value||!$('start').validity.valid)return '累计起算日须在 1900 年至今天之间';
+ draft.start=$('start').value;
+ return '';
+}
+function estimate(){
+ const error=readInput();
+ const m=page===1?cm:editorMonth,el=$('estimate');
+ const p=Pay.plan(draft,m);
+ $('restSummary').textContent='本月休 '+Pay.plan(draft,editorMonth).off.length+' 天';
+ const msg=error||(page===1&&!validOff()?'请输入 0 至 '+p.n+' 天休息日':'');
+ el.classList.toggle('error',!!msg);$('save').disabled=!!msg;
+ if(msg){el.textContent=(page===1&&error?'工资与工时 · ':'')+msg;return}
+ el.innerHTML='<span>'+Number(m.slice(5))+'月 · '+p.work+' 天 · '+(page===1?'日薪 ¥'+fmt(p.daily):'每天 '+Number(p.hours.toFixed(2))+' 小时')+'</span><span>预计收入 <b>'+money(p.total)+'</b></span>';
+}
+document.querySelectorAll('#paypage input').forEach(el=>el.oninput=estimate);
+function syncCal() {
+ const r=Pay.schedule(draft,cm);calKind=r.week;quota=r.quota;
+ manual=!!draft.overrides[cm];calChanged=false;
+ $('repeat').checked=false;paintCal();
+}
+function paintCal() {
+ const p=Pay.plan(draft,cm);$('period').textContent=label(cm);
+ $('prev').disabled=cm<='1900-01';$('next').disabled=cm>='2099-12';
+ $('offCount').value=p.off.length;
+ $('attend').textContent='出勤 '+p.work+' 天';
+ on('patterns',manual?-1:patterns.indexOf(calKind));
+ $('grid').replaceChildren();
+ const today=Pay.ymd(new Date());
+ for(let d=1;d<=p.n;d++){
+   const off=p.off.includes(d),btn=document.createElement('button'),key=cm+'-'+Pay.pad(d);
+   btn.textContent=d;btn.classList.toggle('off',off);
+   btn.classList.toggle('today',today===key);
+   btn.setAttribute('aria-label',key+(off?' 休息':' 上班'));btn.setAttribute('aria-pressed',String(off));
+   if(d===1)btn.style.gridColumnStart=1+(Pay.date(cm).getDay()+6)%7;
+   btn.onclick=()=>{
+    if($('repeat').checked)undoRepeat();
+    draft.overrides[cm]=off?p.off.filter(x=>x!==d):[...p.off,d].sort((a,b)=>a-b);
+    manual=true;calChanged=true;paintCal();estimate();
+   };
+   $('grid').append(btn);
+ }
+ $('hint').textContent=manual?'已自定义本月排班。点日期可切换上班和休息，仅影响该月。':
+ calKind==='quota'?'按周日、周六优先分配休息日。点日期可调整，仅修改该月。':
+ '点日期可切换上班和休息，也可直接填写休息天数。金色圆点表示今天。';
+ $('repeatRow').hidden=manual||!calChanged;
+}
+let priorRule;
+function undoRepeat(){
+ if(priorRule)draft.schedules[cm]=priorRule;
+ else delete draft.schedules[cm];
+ $('repeat').checked=false;
+}
+function applyRepeat(){
+ priorRule=draft.schedules[cm];
+ draft.schedules[cm]={week:calKind,quota};
+}
+$('repeat').onchange=()=>{
+ if($('repeat').checked){applyRepeat();delete draft.overrides[cm]}
+ else {undoRepeat();draft.overrides[cm]=Pay.restDates(cm,calKind,quota)}
+ paintCal();estimate();
+};
+function choose(kind,count) {
+ const checked=$('repeat').checked;
+ if(checked)undoRepeat();
+ calKind=kind;quota=count;manual=false;calChanged=true;
+ if(checked){$('repeat').checked=true;applyRepeat();delete draft.overrides[cm]}
+ else draft.overrides[cm]=Pay.restDates(cm,kind,count);
+ paintCal();estimate();
+}
+group('patterns',i=>{choose(patterns[i],+($('offCount').value)||0);if(i===3){$('offCount').focus();$('offCount').select()}});
+$('resetCal').onclick=()=>{if($('repeat').checked)undoRepeat();delete draft.overrides[cm];syncCal();estimate()};
+const validOff=()=>/^\d{1,2}$/.test($('offCount').value)&&+$('offCount').value<=Pay.days(cm);
+$('offCount').oninput=()=>{
+ const value=$('offCount').value;
+ if(validOff()){choose('quota',+value);$('offCount').value=value}
+ else estimate();
+};
+for(const el of document.querySelectorAll('.counter input')){
+ el.onfocus=()=>el.select();
+ for(const btn of el.parentNode.querySelectorAll('button'))btn.onclick=()=>{
+  el.value=Math.max(0,Math.min(el.id==='baseOff'?27:Pay.days(cm),(Number(el.value)||0)+Number(btn.dataset.delta)));el.oninput();
+ };
+}
+function changeMonth(delta){cm=delta?Pay.shift(cm,delta):editorMonth;syncCal();estimate()}
+$('prev').onclick=()=>changeMonth(-1);$('next').onclick=()=>changeMonth(1);$('period').onclick=()=>changeMonth(0);
+$('save').onclick=()=>{
+ if($('save').disabled||readInput())return;
+ if(!db.configured)draft.rules['1900-01']={...Pay.rule(draft,editorMonth)};
+ draft.configured=true;
+ for(const k of Object.keys(draft.rules).sort()){
+  if(k!=='1900-01'&&JSON.stringify(draft.rules[k])===JSON.stringify(Pay.rule(draft,Pay.shift(k,-1))))delete draft.rules[k];
+ }
+ store(draft,()=>{closeEditor();toast('设置已保存',1300)});
+};
+document.onkeydown=e=>{
+ if(e.key==='Escape'){
+  if(draft)closeEditor();else if(compact)$('mini').click();
+ }else if(e.key==='Enter'&&draft&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox')$('save').click();
+};
+function startup(raw) {
+ try{
+   db=raw?JSON.parse(raw):Pay.initial(new Date());
+   if(db.version!==1||!db.rules['1900-01']||!db.overrides||!/^\d{4}-\d{2}-\d{2}$/.test(db.start)||db.start<'1900-01-01')throw Error();
+   db.schedules=db.schedules||{};refresh();
+ }catch{
+   db=Pay.initial(new Date());refresh();toast('未能读取旧设置，当前显示示例工资',4500);
+ }
+ resize();setInterval(tick,125);
+}
+if(bridge) {
+ document.documentElement.classList.add('native');
+ bridge.addEventListener('message',e=>{
+   if(e.data==='saved'&&savePending){const {next,after}=savePending;savePending=null;db=next;after()}
+   else if(e.data==='error'){savePending=null;toast('保存失败，请检查本机存储空间',3500)}
+   else if(e.data.startsWith('data:')&&!db)startup(e.data.slice(5));
+ });
+ post('load');
+}else{
+ let raw;try{raw=localStorage.getItem(storageKey)}catch{}
+ startup(raw);
+}
+</script>
+</body>
+</html>
